@@ -1,0 +1,97 @@
+#include <stdio.h>
+#define SIZE 10
+int hashTable[SIZE];
+
+void initialize()
+{
+    int i;
+
+    for (i = 0; i < SIZE; i++)
+        hashTable[i] = -1;
+}
+void insert(int key)
+{
+    int index, i;
+
+    index = key % SIZE;
+
+    for (i = 0; i < SIZE; i++)
+    {
+        if (hashTable[index] == -1)
+        {
+            hashTable[index] = key;
+            printf("%d inserted successfully\n", key);
+            return;
+        }
+
+        index = (index + 1) % SIZE;
+    }
+
+    printf("Hash Table is Full!\n");
+}
+void search(int key)
+{
+    int index, i;
+
+    index = key % SIZE;
+
+    for (i = 0; i < SIZE; i++)
+    {
+        if (hashTable[index] == key)
+        {
+            printf("%d found at index %d\n", key, index);
+            return;
+        }
+
+        if (hashTable[index] == -1)
+            break;
+
+        index = (index + 1) % SIZE;
+    }
+
+    printf("%d not found\n", key);
+}
+
+void display()
+{
+    int i;
+
+    printf("\nHash Table:\n");
+
+    for (i = 0; i < SIZE; i++)
+    {
+        printf("%d : ", i);
+
+        if (hashTable[i] == -1)
+            printf("Empty\n");
+        else
+            printf("%d\n", hashTable[i]);
+    }
+}
+
+int main()
+{
+    int n, key, i;
+
+    initialize();
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter key: ");
+        scanf("%d", &key);
+
+        insert(key);
+    }
+
+    display();
+
+    printf("\nEnter key to search: ");
+    scanf("%d", &key);
+
+    search(key);
+
+    return 0;
+}
